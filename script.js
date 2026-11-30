@@ -277,13 +277,45 @@ if (formAdocao) {
   });
 }
 
-// Autenticação anônima e inicialização
-auth.signInAnonymously()
-  .then(() => {
-    console.log("Conectado ao Firebase!");
+// Controle de acesso da administradora
+const ADMIN_UID = "odQ3gb4YvZgqjayXZdZxfyho8Zd2";
+
+const secaoCadastro = document.getElementById("cadastro-gato");
+const linkCadastro = document.querySelector('a[href="#cadastro-gato"]');
+
+let carregamentoIniciado = false;
+
+function verificarAcesso(user) {
+  const ehAdmin = user && user.uid === ADMIN_UID;
+
+  if (secaoCadastro) {
+    secaoCadastro.style.display = ehAdmin ? "" : "none";
+  }
+
+  if (linkCadastro) {
+    linkCadastro.style.display = ehAdmin ? "" : "none";
+  }
+}
+
+// Login discreto: acrescente ?admin=1 ao endereço do site
+if (new URLSearchParams(window.location.search).get("admin") === "1") {
+  const email = prompt("E-mail da administradora:");
+  const senha = prompt("Senha da administradora:");
+
+  if (email && senha) {
+    auth.signInWithEmailAndPassword(email, senha)
+      .catch(erro => {
+        console.error("Erro no login:", erro);
+        alert("E-mail ou senha incorretos.");
+      });
+  }
+}
+
+auth.onAuthStateChanged(user => {
+  verificarAcesso(user);
+
+  if (!carregamentoIniciado) {
+    carregamentoIniciado = true;
     carregarGatos();
-  })
-  .catch((erro) => {
-    console.error("Erro na autenticação:", erro);
-    alert("Não foi possível conectar ao banco de dados.");
-  });
+  }
+});
