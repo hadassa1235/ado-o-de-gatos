@@ -280,7 +280,7 @@ if (formAdocao) {
 // Controle de acesso da administradora
 const ADMIN_UID = "odQ3gb4YvZgqjayXZdZxfyho8Zd2";
 
-const secaoCadastro = document.getElementById("form-gato");
+const secaoCadastro = document.getElementById("cadastro-gato");
 const linkCadastro = document.querySelector('a[href="#cadastro-gato"]');
 
 let carregamentoIniciado = false;
